@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "killeffect",
+  "version": "${version}",
+  "name": "killeffect",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/killeffect/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.examplh.killeffect.client.KilleffectDataGenerator"
+    ],
+    "client": [
+      "org.examplh.killeffect.client.KilleffectClient"
+    ],
+    "main": [
+      "org.examplh.killeffect.Killeffect"
+    ]
+  },
+  "mixins": [
+    "killeffect.mixins.json",
+    {
+      "config": "killeffect.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
